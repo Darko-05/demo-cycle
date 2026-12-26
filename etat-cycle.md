@@ -2,11 +2,13 @@
 
 ## Repère
 
-- Dépôt nouveau : aucun commit avant ce lot, aucun dépôt distant, aucune CI exécutée.
+- Dépôt nouveau : aucun commit avant ce lot.
 - Travail isolé dans le worktree `.claude/worktrees/todo-commande`, branche `todo-commande` (créée orpheline car `main` n'a aucun commit).
+- Dépôt distant : `https://github.com/Darko-05/demo-cycle` (privé), remote `origin`, branche par défaut distante `todo-commande` (`main` n'existe pas encore à distance).
+- CI : `.github/workflows/ci.yml`, runner `windows-latest`, sur push et pull_request.
 - Référence : sans objet.
 - Fichier d'état : `etat-cycle.md`.
-- Point de reprise : **T11** (commit en attente de la validation explicite du propriétaire).
+- Point de reprise : aucun — lot terminé (CI du commit de documentation suivie après push).
 
 ## Lot 1 — commande `todo` (`add`, `list`)
 
@@ -84,10 +86,12 @@ Sur l'arbre `ce16c84122010487f38da53cb5041bd0dcf875ec` (tout indexé) :
 
 `README.md`, `CLAUDE.md` et ce fichier à jour. Seule la documentation diffère de l'arbre testé.
 
-### T11 Publication — en attente
+### T11 Publication — fait
 
-- Commit unique sur `todo-commande` après validation explicite du propriétaire (sans mention de Claude ni `Co-Authored-By`).
-- Aucun dépôt distant : ni push ni CI exécutée. Le workflow `.github/workflows/ci.yml` (Windows, fmt + clippy + tests) n'a jamais tourné ; T11 ne peut pas être déclaré « vert » côté CI.
+- Commit `53e083755e06108869c6326b22344b3ccda2bff6` (« Ajoute la commande todo (ajout et liste des tâches) ») sur `todo-commande`, poussé sur `origin/todo-commande` (sans mention de Claude ni `Co-Authored-By`).
+- CI run `51952832487` : succès sur ce SHA (job `test` sous Windows : fmt, clippy, tests).
+- Commit de documentation suivant : met à jour ce fichier et passe `actions/checkout` de v4 à v7 (supprime l'annotation Node 20 déprécié) ; sa CI est suivie après push.
+- Aucun push sur `main` (branche inexistante à distance), aucune fusion effectuée.
 
 ### rust-anything
 
